@@ -258,6 +258,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout SimpleEQAudioProcessor::crea
                                                            juce::NormalisableRange<float>(0.1f, 10.f, 0.05f, 1.f),
                                                            1.f));
 
+    // Slope choices for the cut filters: 12, 24, 36 and 48 dB/oct.
     juce::StringArray stringArray;
     for (int i = 0; i < 4; i++)
     {
@@ -266,7 +267,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout SimpleEQAudioProcessor::crea
         str << " db/Oct";
         stringArray.add(str);
     }
-//
+
     layout.add(std::make_unique<juce::AudioParameterChoice>(juce::ParameterID {"LowCut Slope", 1},
                                                             "LowCut Slope",
                                                             stringArray,
