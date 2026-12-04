@@ -169,6 +169,7 @@ void SimpleEQAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juc
 
     juce::dsp::AudioBlock<float> block(buffer);
     
+    // Mono input runs through the left chain only; stereo gets one chain per channel.
     if (totalNumInputChannels == 1)
     {
         auto monoBlock = block.getSingleChannelBlock(0);
